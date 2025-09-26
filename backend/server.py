@@ -13,8 +13,8 @@ from datetime import datetime, timezone, timedelta
 import bcrypt
 import jwt
 import smtplib
-from email.mime.text import MimeText
-from email.mime.multipart import MimeMultipart
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 import joblib
@@ -208,12 +208,12 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
 # Email alert function
 def send_email_alert(to_email: str, subject: str, body: str):
     try:
-        msg = MimeMultipart()
+        msg = MIMEMultipart()
         msg['From'] = SMTP_EMAIL
         msg['To'] = to_email
         msg['Subject'] = subject
         
-        msg.attach(MimeText(body, 'html'))
+        msg.attach(MIMEText(body, 'html'))
         
         server = smtplib.SMTP('smtp.gmail.com', 587)
         server.starttls()
